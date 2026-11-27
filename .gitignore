@@ -38,3 +38,6 @@ node_modules/
 wp-perf/report-*/
 wp-perf/charts/
 wp-perf/results-interleaved/
+.dsh-office-*/
+_*.log
+_commit_msg.txt

@@ -1,0 +1,153 @@
+{
+  "start_time": 1795760469,
+  "start_memory": 53850112,
+  "command_line": "wpscan --url http://localhost:8080 --ignore-main-redirect --enumerate u --disable-tls-checks --no-banner --random-user-agent --request-timeout 20 --connect-timeout 10 --format json --output /out/result.json",
+  "hostname": "oslab",
+  "target_url": "http://localhost:8080/",
+  "target_ip": "127.0.0.1",
+  "effective_url": "http://localhost:8080/",
+  "interesting_findings": [
+    {
+      "url": "http://localhost:8080/",
+      "to_s": "Headers",
+      "type": "headers",
+      "found_by": "Headers (Passive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+        "Server: Apache/2.4.52 (Ubuntu)"
+      ]
+    },
+    {
+      "url": "http://localhost:8080/readme.html",
+      "to_s": "WordPress readme found: http://localhost:8080/readme.html",
+      "type": "readme",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+
+      ]
+    },
+    {
+      "url": "http://localhost:8080/wp-content/mu-plugins/",
+      "to_s": "This site has 'Must Use Plugins': http://localhost:8080/wp-content/mu-plugins/",
+      "type": "mu_plugins",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 80,
+      "confirmed_by": {
+
+      },
+      "references": {
+        "url": [
+          "http://codex.wordpress.org/Must_Use_Plugins"
+        ]
+      },
+      "interesting_entries": [
+
+      ]
+    },
+    {
+      "url": "http://localhost:8080/wp-cron.php",
+      "to_s": "The external WP-Cron seems to be enabled: http://localhost:8080/wp-cron.php",
+      "type": "wp_cron",
+      "found_by": "Direct Access (Aggressive Detection)",
+      "confidence": 60,
+      "confirmed_by": {
+
+      },
+      "references": {
+        "url": [
+          "https://www.iplocation.net/defend-wordpress-from-ddos",
+          "https://github.com/wpscanteam/wpscan/issues/1299"
+        ]
+      },
+      "interesting_entries": [
+
+      ]
+    }
+  ],
+  "version": {
+    "number": "7.1.5",
+    "release_date": "2026-11-18",
+    "status": "latest",
+    "found_by": "Rss Generator (Aggressive Detection)",
+    "confidence": 100,
+    "interesting_entries": [
+      "http://localhost:8080/feed/, <generator>https://wordpress.org/?v=7.1.5</generator>"
+    ],
+    "confirmed_by": {
+      "Rss Generator (Aggressive Detection)": {
+        "confidence": 80,
+        "interesting_entries": [
+          "http://localhost:8080/feed/rss2/, <generator>https://wordpress.org/?v=7.1.5</generator>"
+        ]
+      }
+    },
+    "vulnerabilities": [
+
+    ]
+  },
+  "main_theme": null,
+  "users": {
+    "WP-QA-Lab 测试环境": {
+      "id": null,
+      "found_by": "Oembed API - Author Name (Aggressive Detection)",
+      "confidence": 70,
+      "interesting_entries": [
+        "http://localhost:8080/wp-json/oembed/1.0/embed?url=http://localhost:8080/&format=json"
+      ],
+      "confirmed_by": {
+
+      }
+    },
+    "admin": {
+      "id": null,
+      "found_by": "Rss Generator (Aggressive Detection)",
+      "confidence": 50,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+
+      }
+    }
+  },
+  "vuln_api": {
+    "error": "No WPScan API Token given, as a result vulnerability data has not been output.\nYou can get a free API token with 25 daily requests by registering at https://wpscan.com/register"
+  },
+  "stop_time": 1795760471,
+  "elapsed": 2,
+  "requests_done": 55,
+  "cached_requests": 5,
+  "response_status_codes": {
+    "200": 38,
+    "404": 11,
+    "403": 3,
+    "302": 1,
+    "206": 1
+  },
+  "response_status_codes_warning": false,
+  "response_status_codes_warnings": [
+
+  ],
+  "truncated_responses": [
+
+  ],
+  "data_sent": 13739,
+  "data_sent_humanised": "13.417 KB",
+  "data_received": 313467,
+  "data_received_humanised": "306.12 KB",
+  "used_memory": 135323648,
+  "used_memory_humanised": "129.055 MB"
+}

@@ -1,0 +1,51 @@
+        ___
+       __H__
+ ___ ___[)]_____ ___ ___  {1.6.4#stable}
+|_ -| . ["]     | .'| . |
+|___|_  [)]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 13:58:48 /2026-11-27/
+
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[13:58:48] [WARNING] using '/mnt/e/软件质量保证与测试课程设计/scanners/before/sqlmap' as the output directory
+[13:58:48] [INFO] using 'STDIN' for parsing targets list
+[1/?] URL:
+GET http://127.0.0.1:8080/?s=test
+do you want to test this URL? [Y/n/q]
+> Y
+[13:58:48] [INFO] testing URL 'http://127.0.0.1:8080/?s=test'
+[13:58:48] [INFO] using '/mnt/e/软件质量保证与测试课程设计/scanners/before/sqlmap/results-11272026_0158pm.csv' as the CSV results file in multiple targets mode
+[13:58:48] [INFO] testing connection to the target URL
+[13:58:49] [INFO] checking if the target is protected by some kind of WAF/IPS
+[13:58:50] [INFO] testing if the target URL content is stable
+[13:58:51] [INFO] target URL content is stable
+[13:58:51] [INFO] testing if GET parameter 's' is dynamic
+[13:58:52] [WARNING] GET parameter 's' does not appear to be dynamic
+[13:58:52] [WARNING] heuristic (basic) test shows that GET parameter 's' might not be injectable
+[13:58:54] [INFO] testing for SQL injection on GET parameter 's'
+[13:58:54] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[13:58:55] [WARNING] reflective value(s) found and filtering out
+[13:58:59] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[13:59:00] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[13:59:01] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[13:59:03] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[13:59:04] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[13:59:06] [INFO] testing 'Generic inline queries'
+[13:59:06] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[13:59:07] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[13:59:08] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[13:59:09] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[13:59:10] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[13:59:11] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[13:59:12] [INFO] testing 'Oracle AND time-based blind'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[13:59:13] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[13:59:15] [WARNING] GET parameter 's' does not seem to be injectable
+[13:59:15] [ERROR] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent', skipping to the next target
+[13:59:15] [INFO] you can find results of scanning in multiple targets mode inside the CSV file '/mnt/e/软件质量保证与测试课程设计/scanners/before/sqlmap/results-11272026_0158pm.csv'
+[13:59:15] [WARNING] your sqlmap version is outdated
+
+[*] ending @ 13:59:15 /2026-11-27/
+

@@ -105,9 +105,10 @@ if __name__ == "__main__":
     heads = headings()
     print("标题数:", len(heads))
 
-    # 第一遍：无 toc.json → 目录用占位
-    if os.path.exists(TOC):
-        os.remove(TOC)
+    # 第一遍：始终用占位页码，保证目录行宽度与最终一致（避免页数摆动）
+    placeholder = [{"level": lv, "text": tx, "page": "00"} for lv, tx in heads]
+    json.dump({"entries": placeholder}, open(TOC, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=2)
     build_docx()
     pdf1 = os.path.join(ROOT, "_toc_pass1.pdf")
     to_pdf(pdf1)

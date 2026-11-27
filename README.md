@@ -14,6 +14,7 @@
 | `05-测试用例-核心40条.xlsx` | 43 条用例、权限实测、缺陷记录、执行汇总 |
 | `标准符合性核验报告.md` | 按 GB/T 15532、GB/T 9386、ISO/IEC/IEEE 29119、ISO/IEC 25010、OWASP WSTG 的逐项对照与差距分析 |
 | `diagrams/` | 8 张 draw.io 图的源文件（.drawio）与导出 PNG，可编辑重排 |
+| `scanners/` | WPScan / Nikto / sqlmap 加固前后扫描的原始输出 |
 | `evidence/` | 执行证据（mvn、pytest、矩阵、探针日志与截图） |
 | `hardening/` | 缺陷修复补丁与修复前后探针结果 |
 

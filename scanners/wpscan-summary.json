@@ -1,0 +1,36 @@
+{
+  "before": {
+    "version": "7.1.5",
+    "users": [
+      "admin",
+      "WP-QA-Lab 测试环境",
+      "author",
+      "editor",
+      "contributor",
+      "subscriber"
+    ],
+    "findings": [
+      "headers",
+      "robots_txt",
+      "xmlrpc",
+      "readme",
+      "debug_log",
+      "mu_plugins",
+      "upload_directory_listing",
+      "wp_cron"
+    ]
+  },
+  "after": {
+    "version": "7.1.5",
+    "users": [
+      "WP-QA-Lab 测试环境",
+      "admin"
+    ],
+    "findings": [
+      "headers",
+      "readme",
+      "mu_plugins",
+      "wp_cron"
+    ]
+  }
+}

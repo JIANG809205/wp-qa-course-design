@@ -1,0 +1,8 @@
+digraph G {
+  node [shape=plaintext, fontname="Microsoft YaHei", fontsize=9];
+  tbl [label=<
+    <TABLE BORDER="0" CELLBORDER="0.8" CELLSPACING="0" CELLPADDING="5" COLOR="#777777">
+      <TR><TD><B>探针</B></TD><TD><B>加固前</B></TD><TD><B>加固后</B></TD></TR>
+      <TR><TD ALIGN="LEFT">P01 安全响应头</TD><TD>缺失 4 项</TD><TD>0 项</TD></TR><TR><TD ALIGN="LEFT">P02 debug.log</TD><TD>200</TD><TD>403</TD></TR><TR><TD ALIGN="LEFT">P03 目录索引</TD><TD>200</TD><TD>403</TD></TR><TR><TD ALIGN="LEFT">P04 readme.html</TD><TD>200</TD><TD>200 遗留</TD></TR><TR><TD ALIGN="LEFT">P05 XML-RPC</TD><TD>200</TD><TD>403</TD></TR><TR><TD ALIGN="LEFT">P06 作者枚举</TD><TD>301</TD><TD>404</TD></TR><TR><TD ALIGN="LEFT">P07 REST 用户</TD><TD>200</TD><TD>404</TD></TR><TR><TD ALIGN="LEFT">P08 空文件上传</TD><TD>500</TD><TD>400</TD></TR><TR><TD ALIGN="LEFT">P09 重名用户</TD><TD>500</TD><TD>400</TD></TR><TR><TD ALIGN="LEFT">P10 登录限流</TD><TD>无限制</TD><TD>429</TD></TR><TR><TD ALIGN="LEFT">P11 非法参数</TD><TD>400</TD><TD>400</TD></TR><TR><TD ALIGN="LEFT">P12 license.txt</TD><TD>200</TD><TD>200 遗留</TD></TR>
+    </TABLE>>];
+}

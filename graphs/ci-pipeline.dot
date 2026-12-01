@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="Microsoft YaHei", fontsize=9, bgcolor="white",
+         pad="0.08", nodesep="0.20", ranksep="0.28", splines=polyline];
+  node  [shape=box, style="rounded,filled", fillcolor="white",
+         color="#555555", penwidth=0.9, fontname="Microsoft YaHei",
+         fontsize=9, fontcolor="#1A1A1A", margin="0.10,0.05", height=0.34];
+  edge  [color="#555555", penwidth=0.8, arrowsize=0.5,
+         fontname="Microsoft YaHei", fontsize=8, fontcolor="#333333"];
+
+  push [label="push / PR"];
+  j1 [label="job1 静态检查"];
+  j2 [label="job2 端到端冒烟"];
+  j3 [label="job3 评测自检", fillcolor="#F2F2F2"];
+  end [label="结果", fillcolor="#F2F2F2"];
+  {rank=same; j1; j2;}
+  push -> j1; push -> j2; j1 -> j3; j2 -> j3; j3 -> end;
+}

@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="Microsoft YaHei", fontsize=9, bgcolor="white",
+         pad="0.08", nodesep="0.20", ranksep="0.28", splines=polyline];
+  node  [shape=box, style="rounded,filled", fillcolor="white",
+         color="#555555", penwidth=0.9, fontname="Microsoft YaHei",
+         fontsize=9, fontcolor="#1A1A1A", margin="0.10,0.05", height=0.34];
+  edge  [color="#555555", penwidth=0.8, arrowsize=0.5,
+         fontname="Microsoft YaHei", fontsize=8, fontcolor="#333333"];
+
+  d1 [label="发现"];
+  d2 [label="登记"];
+  d3 [label="定级"];
+  d4 [label="修复"];
+  d5 [label="复测"];
+  d6 [label="关闭/遗留", fillcolor="#F2F2F2"];
+
+  {rank=same; d1; d2; d3;}
+  {rank=same; d4; d5; d6;}
+
+  d1 -> d2 -> d3;
+  d3 -> d4;
+  d4 -> d5 -> d6;
+  dup [label="撤销/降级", style="rounded,dashed,filled"];
+  d3 -> dup [style=dashed];
+  dup -> d2 [style=dashed, constraint=false];
+}

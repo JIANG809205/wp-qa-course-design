@@ -26,7 +26,7 @@ SRC = os.path.join(ROOT, "报告-精简版.md")
 OUT = os.environ.get("OUT_DOCX") or os.path.join(ROOT, "课程设计报告-学号-姓名.docx")
 
 STUDENT = {
-    "题目": "基于大模型的开源CMS系统（WordPress）Web测试",
+    "题目": "基于大模型的开源 CMS 系统（WordPress）Web 测试",
     "班级": "软件2401",
     "学号": "241303109",
     "姓名": "蒋晓涵",
@@ -74,14 +74,19 @@ GRADE_ROWS = [
 ]
 
 FIG = {
-    "flow-test": "diagrams/flow-test.png",
-    "flow-state": "diagrams/flow-state.png",
-    "defect-flow": "diagrams/defect-flow.png",
-    "fix-compare": "diagrams/fix-compare.png",
-    "env-topology": "diagrams/env-topology.png",
-    "llm-workflow": "diagrams/llm-workflow.png",
-    "ci-pipeline": "diagrams/ci-pipeline.png",
-    "perf-chain": "diagrams/perf-chain.png",
+    "chat-topic": "shots/chat/chat08.png",
+    "doc-plan": "shots/doc-plan.png",
+    "chat-sample": "shots/chat/chat04.png",
+    "chat-revise": "shots/chat/chat05.png",
+    "chat-metric": "shots/chat/chat06.png",
+    "flow-test": "graphs/flow-test.png",
+    "flow-state": "graphs/flow-state.png",
+    "defect-flow": "graphs/defect-flow.png",
+    "fix-compare": "graphs/fix-compare.png",
+    "env-topology": "graphs/env-topology.png",
+    "llm-workflow": "graphs/llm-workflow.png",
+    "ci-pipeline": "graphs/ci-pipeline.png",
+    "perf-chain": "graphs/perf-chain.png",
     "perf-tps": "wp-perf/charts-final/perf-tps.png",
     "perf-p95": "wp-perf/charts-final/perf-p95.png",
     "perf-cpu": "wp-perf/charts-final/perf-cpu.png",
@@ -281,9 +286,9 @@ def add_figure(doc: Document, key: str, cap: str) -> None:
     run = p.add_run()
     # 横版图表按宽度 11.3cm；竖版截图按高度 8.5cm；拼版截图单独指定宽度
     override = {"compat-mobile": 10.4,
-            "env-topology": 15.2, "flow-test": 15.2, "flow-state": 15.2,
-            "defect-flow": 15.2, "llm-workflow": 15.2, "ci-pipeline": 15.2,
-            "perf-chain": 15.2, "fix-compare": 13.6}
+            "env-topology": 14.4, "flow-test": 11.8, "flow-state": 11.5,
+            "defect-flow": 11.5, "llm-workflow": 15.2, "ci-pipeline": 8.2,
+            "perf-chain": 9.0, "fix-compare": 7.2, "chat-topic": 12.4, "doc-plan": 14.0, "chat-sample": 12.4, "chat-revise": 12.4, "chat-metric": 12.4}
     try:
         from PIL import Image
         with Image.open(path) as im:

@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="Microsoft YaHei", fontsize=9, bgcolor="white",
+         pad="0.08", nodesep="0.20", ranksep="0.28", splines=polyline];
+  node  [shape=box, style="rounded,filled", fillcolor="white",
+         color="#555555", penwidth=0.9, fontname="Microsoft YaHei",
+         fontsize=9, fontcolor="#1A1A1A", margin="0.10,0.05", height=0.34];
+  edge  [color="#555555", penwidth=0.8, arrowsize=0.5,
+         fontname="Microsoft YaHei", fontsize=8, fontcolor="#333333"];
+
+  draft   [label="草稿"];
+  pending [label="待审"];
+  publish [label="已发布"];
+  trash   [label="回收站"];
+  del     [label="永久删除", style="rounded,dashed,filled"];
+
+  {rank=same; draft; pending; publish;}
+  {rank=same; del; trash;}
+
+  draft -> pending [label="提交"];
+  pending -> publish [label="通过"];
+  publish -> trash [label="回收"];
+  trash -> publish [label="还原", style="dashed", constraint=false];
+  trash -> del [label="删除", style="dashed"];
+  pending -> publish [label="越权发布", style="dashed", constraint=false, fontcolor="#8B1A1A"];
+  draft -> publish [label="跳步", style="dashed", constraint=false, fontcolor="#8B1A1A"];
+}

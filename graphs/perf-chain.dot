@@ -1,0 +1,26 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="Microsoft YaHei", fontsize=9, bgcolor="white",
+         pad="0.08", nodesep="0.20", ranksep="0.28", splines=polyline];
+  node  [shape=box, style="rounded,filled", fillcolor="white",
+         color="#555555", penwidth=0.9, fontname="Microsoft YaHei",
+         fontsize=9, fontcolor="#1A1A1A", margin="0.10,0.05", height=0.34];
+  edge  [color="#555555", penwidth=0.8, arrowsize=0.5,
+         fontname="Microsoft YaHei", fontsize=8, fontcolor="#333333"];
+
+  jm  [label="JMeter\n10/50/100 线程"];
+  ap  [label="Apache 2.4.52"];
+  wp  [label="WordPress 7.1.5", fillcolor="#F2F2F2"];
+  db  [label="MariaDB 10.6"];
+  jtl [label="jtl 原始记录"];
+  cpu [label="docker stats"];
+  {rank=same; jm; jtl;}
+  {rank=same; ap; cpu;}
+  {rank=same; wp; db;}
+  jm -> ap [label="HTTP"];
+  ap -> wp;
+  wp -> db [label="SQL"];
+  jm -> jtl [style=dashed];
+  cpu -> ap [style=dashed];
+}

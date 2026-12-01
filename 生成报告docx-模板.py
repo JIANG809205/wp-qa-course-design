@@ -60,9 +60,7 @@ TASKBOOK_BODY = (
 )
 
 TEAM_ROWS = [
-    ("蒋晓涵（本人）", "选题论证、环境搭建、用例设计与执行、大模型评测、报告撰写"),
-    ("同学A", "测试用例与权限矩阵交叉评审"),
-    ("同学B", "缺陷定级与报告初稿复核"),
+    ("蒋晓涵", "选题论证、环境搭建、用例设计与执行、大模型评测、报告撰写"),
 ]
 
 GRADE_ROWS = [
@@ -304,6 +302,34 @@ def add_figure(doc: Document, key: str, cap: str) -> None:
     add_caption(doc, cap)
 
 
+
+def _three_line(tb) -> None:
+    """三线表：顶线、表头下线、底线，无竖线。"""
+    tblPr = tb._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge, val, sz in (("top", "single", "12"), ("bottom", "single", "12"),
+                          ("left", "none", "0"), ("right", "none", "0"),
+                          ("insideH", "none", "0"), ("insideV", "none", "0")):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), val)
+        el.set(qn("w:sz"), sz)
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        borders.append(el)
+    tblPr.append(borders)
+
+    for cell in tb.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcB = OxmlElement("w:tcBorders")
+        bot = OxmlElement("w:bottom")
+        bot.set(qn("w:val"), "single")
+        bot.set(qn("w:sz"), "6")
+        bot.set(qn("w:space"), "0")
+        bot.set(qn("w:color"), "000000")
+        tcB.append(bot)
+        tcPr.append(tcB)
+
+
 def add_table(doc: Document, raw: list[str]) -> None:
     rows = []
     for ln in raw:
@@ -316,7 +342,7 @@ def add_table(doc: Document, raw: list[str]) -> None:
         return
     ncol = max(len(r) for r in rows)
     tb = doc.add_table(rows=len(rows), cols=ncol)
-    tb.style = "Table Grid"
+    _three_line(tb)
     tb.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, row in enumerate(rows):
         for j in range(ncol):
@@ -339,8 +365,12 @@ def add_table(doc: Document, raw: list[str]) -> None:
         mar.append(e)
     tblPr.append(mar)
     # 表头跨页重复；不强制整表不断页，避免整表跳页留下大片空白
-    for row in tb.rows:
+    for ri, row in enumerate(tb.rows):
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        if ri < len(tb.rows) - 1:  # 整表尽量不跨页
+            for cell in row.cells:
+                for p_ in cell.paragraphs:
+                    p_.paragraph_format.keep_with_next = True
     tb.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
@@ -555,6 +585,8 @@ def build() -> None:
             add_table(doc, block)
             continue
 
+        if s in ("# 摘要", "# 目的与要求"):
+            doc.add_page_break()
         m = re.match(r"^(#{1,4})\s+(.*)$", s)
         if m:
             level = len(m.group(1))

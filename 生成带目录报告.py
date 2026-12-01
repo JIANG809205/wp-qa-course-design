@@ -14,8 +14,9 @@ import sys
 
 ROOT = r"E:\软件质量保证与测试课程设计"
 GEN = os.path.join(ROOT, "生成报告docx-模板.py")
-MD = os.path.join(ROOT, "报告-按示例模板.md")
+MD = os.path.join(ROOT, "报告-精简版.md")
 DOCX = os.path.join(ROOT, "课程设计报告-241303109-蒋晓涵.docx")
+BUILD = os.path.join(ROOT, "_build_report.docx")
 TOC = os.path.join(ROOT, "toc.json")
 
 NODE = r"D:\deepseek\resources\runtime\primary-runtime\dependencies\node\bin\node.exe"
@@ -23,7 +24,7 @@ CLI = r"D:\deepseek\resources\app.asar.unpacked\dsh\node_modules\@deepseek-ai\li
 
 
 def build_docx():
-    env = dict(os.environ, OUT_DOCX=DOCX, PYTHONIOENCODING="utf-8")
+    env = dict(os.environ, OUT_DOCX=BUILD, PYTHONIOENCODING="utf-8")
     r = subprocess.run([sys.executable, GEN], cwd=ROOT, env=env,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:])
@@ -32,7 +33,7 @@ def build_docx():
 def to_pdf(pdf_path):
     if os.path.exists(pdf_path):
         os.remove(pdf_path)
-    r = subprocess.run([NODE, CLI, "convert", "--input", DOCX, "--output", pdf_path],
+    r = subprocess.run([NODE, CLI, "convert", "--input", BUILD, "--output", pdf_path],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if not os.path.exists(pdf_path):
         raise SystemExit("PDF 转换失败: " + (r.stderr or r.stdout)[-300:])
@@ -48,9 +49,12 @@ def headings():
             continue
         if in_code:
             continue
-        m = re.match(r"^(#{1,2})\s+(.*)$", s)
+        m = re.match(r"^(#{1,3})\s+(.*)$", s)
         if m:
             out.append((len(m.group(1)), m.group(2).strip()))
+    # 目录不列报告标题本身
+    if out and out[0][0] == 1:
+        out = out[1:]
     return out
 
 
@@ -133,3 +137,13 @@ if __name__ == "__main__":
             os.remove(f)
         except OSError:
             pass
+
+    # 用生成结果替换正式文件（被占用时保留 _build_report.docx）
+    import shutil
+    try:
+        shutil.move(BUILD, DOCX)
+        print("已替换正式文件:", os.path.basename(DOCX))
+    except Exception as e:  # noqa: BLE001
+        print("⚠ 无法替换（文件可能被 Word 打开）:", e)
+        print("   新文件已生成:", BUILD)
+

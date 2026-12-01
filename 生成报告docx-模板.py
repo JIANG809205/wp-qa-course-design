@@ -22,7 +22,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = r"E:\软件质量保证与测试课程设计"
-SRC = os.path.join(ROOT, "报告-按示例模板.md")
+SRC = os.path.join(ROOT, "报告-精简版.md")
 OUT = os.environ.get("OUT_DOCX") or os.path.join(ROOT, "课程设计报告-学号-姓名.docx")
 
 STUDENT = {
@@ -218,14 +218,14 @@ def add_heading(doc: Document, text: str, level: int, title: bool = False) -> No
             r2.font.color.rgb = RGBColor(0, 0, 0)
             return
         r = p.add_run(text)
-        r.font.name = "黑体"
+        r.font.name = "Times New Roman"
         r._element.rPr.rFonts.set(qn("w:eastAsia"), "黑体")
         r.font.size = Pt(18)
         r.font.color.rgb = RGBColor(0, 0, 0)
         _force_black(r._element.get_or_add_rPr())
     else:
         r = p.add_run(text)
-        r.font.name = "黑体"
+        r.font.name = "Times New Roman"
         r._element.rPr.rFonts.set(qn("w:eastAsia"), "黑体")
         r.font.size = Pt({1: 14, 2: 12, 3: 12}[min(level, 3)])
         r.font.color.rgb = RGBColor(0, 0, 0)
@@ -461,52 +461,44 @@ def build_taskbook(doc: Document) -> None:
 
 
 def add_toc(doc: Document) -> None:
-    """插入静态目录页：标题与页码来自 toc.json，未生成时用占位符。"""
+    """目录页：静态条目（H1–H3），右对齐点线 + 页码，外观与示例一致。"""
     import json as _json
     import os as _os
+
+    from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
 
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(14)
     r = p.add_run("目　　录")
-    r.font.name = "黑体"
+    r.font.name = "Times New Roman"
     r._element.rPr.rFonts.set(qn("w:eastAsia"), "黑体")
     r.font.size = Pt(16)
     r.bold = True
     r.font.color.rgb = RGBColor(0, 0, 0)
 
-    toc_path = _os.path.join(ROOT, "toc.json")
     entries = []
+    toc_path = _os.path.join(ROOT, "toc.json")
     if _os.path.exists(toc_path):
-        data = _json.load(open(toc_path, encoding="utf-8"))
-        entries = data.get("entries", [])
+        entries = _json.load(open(toc_path, encoding="utf-8")).get("entries", [])
 
-    if not entries:
-        # 无页码数据时，退化为仅列标题
-        lines = open(SRC, encoding="utf-8").read().splitlines()
-        for ln in lines:
-            m = re.match(r"^(#{1,2})\s+(.*)$", ln.strip())
-            if m:
-                entries.append({"level": len(m.group(1)), "text": m.group(2).strip(), "page": "—"})
-
-    from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
     for e in entries:
-        level = e.get("level", 1)
+        lvl = int(e.get("level", 1))
         text = e.get("text", "")
         page = str(e.get("page", "—"))
-        p = doc.add_paragraph()
-        p.paragraph_format.first_line_indent = Cm(0)
-        p.paragraph_format.left_indent = Cm(0 if level == 1 else 0.85)
-        p.paragraph_format.line_spacing = 1.3
-        p.paragraph_format.space_after = Pt(2)
-        p.paragraph_format.tab_stops.add_tab_stop(Cm(14.8), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-        r = p.add_run(text + "\t" + page)
-        r.font.name = "Times New Roman"
-        r._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
-        r.font.size = Pt(12)
-        r.bold = (level == 1)
-        r.font.color.rgb = RGBColor(0, 0, 0)
+        pp = doc.add_paragraph()
+        pp.paragraph_format.first_line_indent = Cm(0)
+        pp.paragraph_format.left_indent = Cm({1: 0, 2: 0.85, 3: 1.7}.get(lvl, 0))
+        pp.paragraph_format.line_spacing = 1.3
+        pp.paragraph_format.space_before = Pt(0)
+        pp.paragraph_format.space_after = Pt(2)
+        pp.paragraph_format.tab_stops.add_tab_stop(Cm(14.6), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+        rr = pp.add_run(text + "\t" + page)
+        rr.font.name = "Times New Roman"
+        rr._element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
+        rr.font.size = Pt(12)
+        rr.font.color.rgb = RGBColor(0, 0, 0)
 
     doc.add_page_break()
 
